@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Modern Gaming Experience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Tic Tac Toe</h1>
+            <p class="subtitle">Master of Strategy</p>
+        </header>
+
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="left-controls">
+                <button class="btn btn-icon" id="soundToggle" title="Toggle Sound">
+                    <span class="sound-icon">🔊</span>
+                </button>
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <div class="right-controls">
+                <button class="btn btn-primary" id="undoBtn">↶ Undo</button>
+                <button class="btn btn-success" id="newMatchBtn">New Match</button>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-wrapper">
+            <!-- Left Panel - Settings -->
+            <div class="left-panel">
+                <div class="game-mode">
+                    <h3>Game Mode</h3>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="pvp">PvP</button>
+                        <button class="mode-btn" data-mode="ai">AI</button>
+                    </div>
+                </div>
+
+                <div class="difficulty-selector" id="difficultySection" style="display: none;">
+                    <h3>AI Difficulty</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+
+                <div class="stats-container">
+                    <h3>Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Player X Wins</span>
+                        <span class="stat-value" id="playerXWins">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Player O Wins</span>
+                        <span class="stat-value" id="playerOWins">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Draws</span>
+                        <span class="stat-value" id="drawCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Games</span>
+                        <span class="stat-value" id="totalGames">0</span>
+                    </div>
+                </div>
+
+                <div class="reset-stats">
+                    <button class="btn btn-secondary btn-small" id="resetStatsBtn">Reset Stats</button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Game Board -->
+            <div class="center-panel">
+                <!-- Player Display -->
+                <div class="player-display">
+                    <div class="turn-indicator">
+                        <span class="current-player" id="currentPlayer">Player X</span>
+                        <span class="player-icon" id="playerIcon">❌</span>
+                    </div>
+                    <div class="game-status" id="gameStatus"></div>
+                </div>
+
+                <!-- Game Board -->
+                <div class="game-board" id="gameBoard">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <!-- Winning Line SVG -->
+                <svg class="winning-line" id="winningLine" viewBox="0 0 300 300">
+                    <line id="winLine" x1="0" y1="0" x2="0" y2="0" stroke="url(#lineGradient)" stroke-width="8" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-restart" id="restartBtn">🔄 Restart Game</button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Move History -->
+            <div class="right-panel">
+                <h3>Move History</h3>
+                <div class="move-history" id="moveHistory">
+                    <p class="empty-state">No moves yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Audio Elements -->
+    <audio id="moveSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+    <audio id="winSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+    <audio id="drawSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
